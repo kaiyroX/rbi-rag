@@ -8,6 +8,7 @@ A log of what I did, what broke, and what I learned.
 - Set up Python 3.14 venv, installed requests and pytest, saved requirements.txt
 - Git installed, repo pushed to github.com/kaiyroX/rbi-rag
 - Wrote download_pdfs.py (reads urls.txt, downloads PDFs to data/raw/)
+- Wrote 3 pytest tests (filename_from_url, is_pdf, read_urls); broke is_pdf on purpose to check that a test fails
 
 ### Problems and fixes
 - **`source` not found:** I was in PowerShell. Activate with `.\.venv\Scripts\Activate.ps1`.
@@ -19,7 +20,4 @@ A log of what I did, what broke, and what I learned.
 - A 200 status does not mean you got the file. Check the content (`%PDF`).
 - When a script fails silently, print what it actually received.
 - My first guess (server needs browser headers) was wrong. Testing one variable at a time showed the real cause: my own fake User-Agent.
-
-### Next
-- Collect 20 different RBI PDF links, run the downloader
-- Write the 3 tests myself, then get `3 passed`
+- pytest runs any file ending in `_test.py`, so my throwaway header_test.py ran 6 web requests during the tests (15 s instead of 1 s). Delete scratch scripts, or name them so pytest ignores them.
