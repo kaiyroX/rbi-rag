@@ -4,9 +4,6 @@ from pathlib import Path
 
 import requests
 
-HEADERS = {"User-Agent": "Mozilla/5.0 (student research project)"}
-
-
 def read_urls(path: Path) -> list[str]:
     """Return non-empty, non-comment lines from a text file."""
     lines = path.read_text(encoding="utf-8").splitlines()
@@ -28,7 +25,7 @@ def download_pdf(url: str, out_dir: Path, timeout: float = 30) -> Path | None:
     out_path = out_dir / filename_from_url(url)
     if out_path.exists():
         return out_path  # already downloaded: skip
-    resp = requests.get(url, headers=HEADERS, timeout=timeout)
+    resp = requests.get(url, timeout=timeout)
     resp.raise_for_status()  # turn 404/500 into an exception
     if not is_pdf(resp.content):
         return None
